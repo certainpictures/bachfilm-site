@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BACH — A Film by Certain Pictures</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #090909;
+      --bg-alt:    #111010;
+      --text:      #f0ebe0;
+      --muted:     #9a9489;
+      --gold:      #c8a850;
+      --gold-dim:  #9c7d38;
+      --rule:      rgba(200,168,80,0.22);
+      --serif:     Georgia, 'Times New Roman', serif;
+      --sans:      'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--text); }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 60px;
+      background: rgba(9,9,9,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,168,80,0.12);
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 80px 96px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 40%, rgba(40,30,12,0.45) 0%, transparent 70%),
+        linear-gradient(180deg, #090909 0%, #0f0c06 40%, #090909 100%);
+    }
+
+    .hero-pre {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(72px, 10vw, 148px);
+      font-weight: normal;
+      line-height: 0.9;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      max-width: 520px;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 52px;
+      border-left: 2px solid var(--gold);
+      padding-left: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-meta-item {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-meta-item span {
+      display: block;
+      color: var(--text);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      right: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(180deg, var(--gold-dim), transparent);
+    }
+
+    /* ── SHARED SECTION ──────────────────────────────── */
+    section {
+      padding: 120px 80px;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: normal;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 40px;
+      max-width: 700px;
+    }
+
+    .section-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--rule);
+      margin-bottom: 48px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .one-col {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.4em;
+      line-height: 1.75;
+    }
+
+    p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    .about-pull {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 36px;
+      max-width: 700px;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .fact-card {
+      border: 1px solid var(--rule);
+      padding: 28px 32px;
+    }
+
+    .fact-card .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .fact-card .value {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ── MOVEMENTS ───────────────────────────────────── */
+    #structure {
+      padding: 120px 80px;
+    }
+
+    .movement-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .movement {
+      background: #0f0c06;
+      padding: 52px 44px;
+      position: relative;
+    }
+
+    .movement-number {
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      font-style: italic;
+      color: rgba(200,168,80,0.12);
+      line-height: 1;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .movement-name {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .movement-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .movement p {
+      font-size: 0.92rem;
+    }
+
+    .movement-scenes {
+      list-style: none;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .movement-scenes li {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 6px 0;
+      letter-spacing: 0.03em;
+    }
+
+    .movement-scenes li::before {
+      content: '—';
+      color: var(--gold-dim);
+      margin-right: 8px;
+    }
+
+    /* ── SUBJECTS ────────────────────────────────────── */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .subject-card {
+      background: #0f0c06;
+      padding: 44px 40px;
+    }
+
+    .subject-initials {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .subject-name {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .subject-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .subject-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ── QUOTE BLOCK ─────────────────────────────────── */
+    .quote-block {
+      border-left: 3px solid var(--gold);
+      padding: 4px 0 4px 36px;
+      margin: 52px 0;
+    }
+
+    .quote-block blockquote {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .quote-block cite {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    /* ── TONE ────────────────────────────────────────── */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      max-width: 1100px;
+      margin: 60px auto 0;
+    }
+
+    .tone-card {
+      background: #0f0c06;
+      padding: 44px 40px;
+    }
+
+    .tone-card .tone-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .tone-card p {
+      font-size: 0.93rem;
+    }
+
+    /* ── MUSIC ───────────────────────────────────────── */
+    .music-works {
+      list-style: none;
+      max-width: 780px;
+      margin: 40px auto 0;
+    }
+
+    .music-works li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(200,168,80,0.1);
+      gap: 32px;
+    }
+
+    .music-work-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .music-work-use {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── TEAM ────────────────────────────────────────── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .team-member .member-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .team-member .member-role {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── CONTACT ─────────────────────────────────────── */
+    #contact {
+      text-align: center;
+      padding: 140px 80px;
+      background: #0f0c06;
+    }
+
+    #contact .section-label { text-align: center; }
+
+    #contact .section-title {
+      margin: 0 auto 28px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    #contact p {
+      max-width: 480px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      border: 1px solid var(--rule);
+      padding: 16px 36px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid rgba(200,168,80,0.1);
+      padding: 36px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .brand {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      nav .nav-links { display: none; }
+      #hero { padding: 0 32px 80px; }
+      section { padding: 80px 32px; }
+      #structure { padding: 80px 32px; }
+      #contact { padding: 80px 32px; }
+      .two-col { grid-template-columns: 1fr; gap: 48px; }
+      .movement-list { grid-template-columns: 1fr; }
+      .tone-grid { grid-template-columns: 1fr; }
+      .fact-grid { grid-template-columns: 1fr; }
+      footer { padding: 28px 32px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-brand">Bach</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#structure">The Film</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#tone">Vision</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-pre">A Film by Certain Pictures</div>
+  <h1 class="hero-title">Bach</h1>
+  <p class="hero-tagline">
+    "His music almost didn't survive. Someone risked their life for it.
+    And on New Year's Eve, in a small Massachusetts town, it arrived."
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      Format
+      <span>Short Documentary</span>
+    </div>
+    <div class="hero-meta-item">
+      Runtime
+      <span>~24 Minutes</span>
+    </div>
+    <div class="hero-meta-item">
+      Production
+      <span>Certain Pictures</span>
+    </div>
+    <div class="hero-meta-item">
+      Location
+      <span>Great Barrington, MA</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────── -->
+<section id="about">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-label">About the Film</div>
+    <div class="section-rule"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="about-pull">
+          Bach's music is for everybody. Most people have never heard it.
+          This film is about breaking through.
+        </p>
+        <p>
+          <strong>Bach</strong> is a short documentary about what happens when you really listen to Johann
+          Sebastian Bach — and about the people who have devoted their lives to making sure others
+          get the chance. Shot around the Berkshire Bach Society's New Year's Eve performance of the
+          Brandenburg Concertos at the Mahaiwe Performing Arts Center in Great Barrington, Massachusetts,
+          the film unfolds across three movements: immersion, expansion, and resolution.
+        </p>
+        <p>
+          It begins with a dissonance — a chord that stops musicians cold. It ends with
+          a room full of people and sixty musicians playing music that once survived a
+          bombed train. Between those two moments, it asks a simple question:
+          <em>What does this music actually do to you, and why has it been kept from so many for so long?</em>
+        </p>
+        <p>
+          The film is not for Bach devotees. It's for everyone who has ever
+          been told classical music isn't for them.
+        </p>
+      </div>
+      <div>
+        <div class="fact-grid">
+          <div class="fact-card">
+            <div class="label">Organizing Idea</div>
+            <div class="value">Bach's music is for everybody</div>
+          </div>
+          <div class="fact-card">
+            <div class="label">Structure</div>
+            <div class="value">Three movements: Immersion · Expansion · Resolution</div>
+          </div>
+          <div class="fact-card">
+            <div class="label">Setting</div>
+            <div class="value">Great Barrington, MA · The Mahaiwe · New Year's Eve</div>
+          </div>
+          <div class="fact-card">
+            <div class="label">Subject</div>
+            <div class="value">Johann Sebastian Bach, 1685–1750</div>
+          </div>
+        </div>
+
+        <div class="quote-block" style="margin-top: 40px;">
+          <blockquote>
+            "Several people came back and said, 'Bach's music gives me hope.'
+            And in this day and age, I think that's something we all need."
+          </blockquote>
+          <cite>Terrill — Executive Director, Berkshire Bach Society</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRUCTURE ──────────────────────────────────────── -->
+<section id="structure">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-label">The Film</div>
+    <div class="section-title">Three movements. Seven scenes. One argument.</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="movement-list">
+    <div class="movement">
+      <span class="movement-number">I</span>
+      <div class="movement-name">Movement One</div>
+      <div class="movement-title">Immersion</div>
+      <p>Inside the music, inside the room. The film drops you into sound before it gives you context. Bach doesn't sound like what you think Bach sounds like.</p>
+      <ul class="movement-scenes">
+        <li>Scene 1 — "What Are You Doing to Each Other?"</li>
+        <li>Scene 2 — The Barrier Can Be Broken</li>
+      </ul>
+    </div>
+
+    <div class="movement">
+      <span class="movement-number">II</span>
+      <div class="movement-name">Movement Two</div>
+      <div class="movement-title">Expansion</div>
+      <p>The music reaches outward. How a detective reads a score. How a king tried to humiliate a genius. How a jazz piano accident reveals something true.</p>
+      <ul class="movement-scenes">
+        <li>Scene 3 — The Detective and the Drunk</li>
+        <li>Scene 4 — Inside the Music</li>
+        <li>Scene 5 — The Offering</li>
+      </ul>
+    </div>
+
+    <div class="movement">
+      <span class="movement-number">III</span>
+      <div class="movement-name">Movement Three</div>
+      <div class="movement-title">Resolution</div>
+      <p>What's at stake. What the music gives. A manuscript that survived a bombed train. A New Year's Eve concert. The music arrives.</p>
+      <ul class="movement-scenes">
+        <li>Scene 6 — What We Almost Lost</li>
+        <li>Scene 7 — The Concert</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 80px auto 0;">
+    <div class="quote-block">
+      <blockquote>
+        "Independent lines are completely self-sufficient, and yet together they form harmony.
+        It's the independence that creates unity and beauty."
+      </blockquote>
+      <cite>Bruce Adolphe — Composer and Educator</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBJECTS ────────────────────────────────────────── -->
+<section id="subjects">
+  <div style="max-width: 1100px; margin: 0 auto 60px;">
+    <div class="section-label">The Subjects</div>
+    <div class="section-title">Five voices. One music.</div>
+    <div class="section-rule"></div>
+    <p style="max-width: 580px;">The film follows five musicians, scholars, and advocates who have each found their own way into Bach — and who each represent a different kind of listening.</p>
+  </div>
+
+  <div class="subject-grid">
+    <div class="subject-card">
+      <div class="subject-initials">GB</div>
+      <div class="subject-name">Gene Bauer</div>
+      <div class="subject-role">Artistic Director, Berkshire Bach Society</div>
+      <p>Violinist and artistic director who built the Portals series — an interdisciplinary approach to Bach that brings musicians from different traditions into dialogue. Performs the Portals concert at the heart of the film.</p>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-initials">SP</div>
+      <div class="subject-name">Simone Porter</div>
+      <div class="subject-role">Violinist · Portals Guest Artist</div>
+      <p>A detective in the score. Looks for what's strange, unexpected, contradictory. Rehearses a Bach sonata with Gene across the film — a process of negotiation, tempo disagreement, and arrival.</p>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-initials">BA</div>
+      <div class="subject-name">Bruce Adolphe</div>
+      <div class="subject-role">Composer · Educator</div>
+      <p>A storyteller. Plays the piano, tells the story of a student who played jazz Bach while hungover for a formidable French teacher — and accidentally discovered how improvisation works. His music, ContraDiction, scores the film.</p>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-initials">T</div>
+      <div class="subject-name">Tim Page</div>
+      <div class="subject-role">Music Critic · Historian</div>
+      <p>The context-giver. Traces how Glenn Gould turned an obscure piece into a phenomenon that has never gone out of print. On Bach: "You can find what you want to find in Bach. He manages somehow to be universal."</p>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-initials">TW</div>
+      <div class="subject-name">Terrill</div>
+      <div class="subject-role">Executive Director, Berkshire Bach Society</div>
+      <p>The keeper of stakes. Tells the story of the Brandenburg Concerto manuscripts — bombed from two directions in World War II, saved by a Berlin librarian who chose the scores over everything else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TONE & VISION ──────────────────────────────────── -->
+<section id="tone">
+  <div style="max-width: 1100px; margin: 0 auto 60px;">
+    <div class="section-label">Visual & Editorial Vision</div>
+    <div class="section-title">The film's look is its argument.</div>
+    <div class="section-rule"></div>
+    <p style="max-width: 640px;">Bach builds music from independent voices — none dominant, all essential. The film is built the same way: no narrator, no hierarchy of expertise, no thesis stated from above. The music makes the argument. The film clears the way.</p>
+  </div>
+
+  <div class="tone-grid">
+    <div class="tone-card">
+      <div class="tone-label">Approach</div>
+      <p>Observational. The camera trusts its subjects. No talking heads against a plain backdrop — interviews are placed in space: at the piano, with the violin, in the theater. The room matters.</p>
+      <p>No narrator. No graphic title cards beyond the essential. The audience earns understanding rather than having it delivered.</p>
+    </div>
+    <div class="tone-card">
+      <div class="tone-label">Threads</div>
+      <p>Three recurring visual elements accumulate quietly through the film: the Gene/Simone rehearsal (intimate process becoming performance), the Brandenburg thread (town to rehearsal to concert), and a Chaconne dancer (pure physical response to the music — never explained).</p>
+    </div>
+    <div class="tone-card">
+      <div class="tone-label">Animation</div>
+      <p>One sequence only: the WWII Brandenburg manuscript rescue, rendered in charcoal/pencil with a limited frame rate. Memory, not reenactment. History barely holding together. Intercut with slow closeups of the very music that was almost lost.</p>
+    </div>
+    <div class="tone-card">
+      <div class="tone-label">The Ending</div>
+      <p>No closing voiceover. No thesis statement to camera. The film resolves with sound — sixty musicians, New Year's Eve, the Brandenburgs performed in a room full of people. Fade to black. The music is the ending.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MUSIC ──────────────────────────────────────────── -->
+<section id="music">
+  <div class="one-col">
+    <div class="section-label">The Music</div>
+    <div class="section-title">Bach's catalogue treated as a single, interconnected body.</div>
+    <div class="section-rule"></div>
+    <p>The film uses no external score. Every piece of music you hear is Bach — one work illuminating another, the way Bach himself borrowed and recombined across his lifetime. The principle: the music is its own argument.</p>
+
+    <ul class="music-works">
+      <li>
+        <span class="music-work-name">Cantata No. 54, "Widerstehe doch der Sünde" BWV 54</span>
+        <span class="music-work-use">Cold Open</span>
+      </li>
+      <li>
+        <span class="music-work-name">French Suite No. 5 in G Major, BWV 816</span>
+        <span class="music-work-use">Piano Demonstration</span>
+      </li>
+      <li>
+        <span class="music-work-name">Musical Offering, BWV 1079</span>
+        <span class="music-work-use">The Offering Scene</span>
+      </li>
+      <li>
+        <span class="music-work-name">Sheep May Safely Graze, BWV 208</span>
+        <span class="music-work-use">WWII Manuscript Story</span>
+      </li>
+      <li>
+        <span class="music-work-name">Brandenburg Concertos, BWV 1046–1051</span>
+        <span class="music-work-use">Resolution · The Concert</span>
+      </li>
+      <li>
+        <span class="music-work-name">Chaconne in D minor (Partita No. 2), BWV 1004</span>
+        <span class="music-work-use">Visual Thread (Dance)</span>
+      </li>
+      <li>
+        <span class="music-work-name">ContraDiction (Bruce Adolphe)</span>
+        <span class="music-work-use">Original Score · The Offering</span>
+      </li>
+    </ul>
+
+    <div class="quote-block" style="margin-top: 60px;">
+      <blockquote>
+        "I breathe the air of other planets. That's what I sometimes think when I listen to Bach."
+      </blockquote>
+      <cite>Tim Page — Music Critic</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ───────────────────────────────────────────── -->
+<section id="team">
+  <div style="max-width: 1100px; margin: 0 auto 60px;">
+    <div class="section-label">Creative Team</div>
+    <div class="section-title">Certain Pictures</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="member-name">Tony Rossello</div>
+      <div class="member-role">Producer</div>
+    </div>
+    <div class="team-member">
+      <div class="member-name">[Director Name]</div>
+      <div class="member-role">Director</div>
+    </div>
+    <div class="team-member">
+      <div class="member-name">[Editor Name]</div>
+      <div class="member-role">Editor</div>
+    </div>
+    <div class="team-member">
+      <div class="member-name">Bruce Adolphe</div>
+      <div class="member-role">Original Score</div>
+    </div>
+    <div class="team-member">
+      <div class="member-name">Berkshire Bach Society</div>
+      <div class="member-role">Presenting Partner</div>
+    </div>
+    <div class="team-member">
+      <div class="member-name">[Cinematographer Name]</div>
+      <div class="member-role">Director of Photography</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">For press inquiries, festival submissions, and licensing</div>
+  <p>Bach is currently in post-production with Certain Pictures. We welcome inquiries from broadcasters, festival programmers, and educational institutions.</p>
+  <div class="contact-links">
+    <a href="mailto:tony.rossello@gmail.com" class="contact-link">
+      Contact the Producer
+    </a>
+    <a href="#" class="contact-link">
+      Request Press Kit
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="brand">Bach — A Film by Certain Pictures</div>
+  <p>© 2026 Certain Pictures. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
